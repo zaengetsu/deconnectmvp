@@ -95,7 +95,7 @@ const ChildProfilePage: React.FC = () => {
               {selectedChild.display_name}
             </div>
             <div style={{ fontSize: 13, color: 'var(--rk-text3)', marginTop: 3 }}>
-              {selectedChild.age} ans · {levelName} · niveau {level}
+              {selectedChild.age} ans, {levelName}, niveau {level}
             </div>
 
             <button

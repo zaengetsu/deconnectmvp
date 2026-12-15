@@ -155,7 +155,7 @@ const AssignActivitiesPage: React.FC = () => {
                     <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--rk-text)' }}>{a.title}</div>
                     <div style={{ fontSize: 11, color: 'var(--rk-text3)', marginTop: 2 }}>
                       {a.category?.name ?? 'Activité'}
-                      {a.duration_minutes ? ` · ${a.duration_minutes} min` : ''}
+                      {a.duration_minutes ? `, ${a.duration_minutes} min` : ''}
                     </div>
                     {(() => {
                       const st2 = stateOf.get(a.id);
@@ -202,7 +202,7 @@ const AssignActivitiesPage: React.FC = () => {
               display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
               opacity: saving ? .6 : 1,
             }}>
-              {saving ? 'Attribution…' : `Assigner ${selected.size} activité${selected.size > 1 ? 's' : ''} · ${totalPoints} pts`}
+              {saving ? 'Attribution…' : `Assigner ${selected.size} activité${selected.size > 1 ? 's' : ''} (${totalPoints} pts)`}
             </button>
           </div>
         )}

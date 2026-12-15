@@ -192,7 +192,7 @@ const ParentDashboard: React.FC = () => {
                           {child.display_name}
                         </div>
                         <div style={{ fontSize: 12, color: 'var(--rk-text3)', marginTop: 2 }}>
-                          {child.age} ans{levelName ? ` · ${levelName}` : ''} · niveau {level}
+                          {child.age} ans{levelName ? `, ${levelName}` : ''}, niveau {level}
                         </div>
                         <div style={{ height: 6, borderRadius: 999, background: 'var(--rk-surface2)', overflow: 'hidden', marginTop: 8 }}>
                           <div style={{ height: '100%', width: `${progress}%`, borderRadius: 999, background: 'var(--rk-accent)' }} />

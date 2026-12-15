@@ -466,7 +466,7 @@ const ChildLinkPage: React.FC = () => {
               Ton espace est prêt et tes parents sont prévenus. La prochaine fois, ton code PIN suffira.
             </p>
             <button onClick={enterChildMode} style={accentBtn}>
-              Entrer dans mon espace{countdown > 0 ? ` · ${countdown}` : ''}
+              Entrer dans mon espace{countdown > 0 ? ` (${countdown})` : ''}
             </button>
           </div>
         )}

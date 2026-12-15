@@ -133,7 +133,7 @@ const SubscriptionPage: React.FC = () => {
                 </div>
                 <div style={{ fontSize: 13, color: 'var(--rk-text3)', margin: '6px 4px 0', lineHeight: 1.5 }}>
                   {sub.source === 'comp' && sub.compUntil ? `Offert jusqu’au ${dateFr(sub.compUntil)}` : sub.cancelAtPeriodEnd && sub.currentPeriodEnd ? `Se termine le ${dateFr(sub.currentPeriodEnd)}` : sub.currentPeriodEnd ? `Prochain renouvellement le ${dateFr(sub.currentPeriodEnd)}` : BILLING_IN_APP ? 'Gratuit, sans engagement' : ''}
-                  {BILLING_IN_APP && sub.status === 'past_due' ? ' · paiement en attente' : ''}
+                  {BILLING_IN_APP && sub.status === 'past_due' ? ', paiement en attente' : ''}
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 12, margin: '16px 4px 4px' }}>
                   {LIMIT_ROWS.map((row) => {

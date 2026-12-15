@@ -206,7 +206,7 @@ const ChildHomePage: React.FC = () => {
                           {ca.activity?.title}
                         </div>
                         <div style={{ fontSize: 12, color: 'var(--rk-text3)', marginTop: 2 }}>
-                          {ca.activity?.duration_minutes ? `${ca.activity.duration_minutes} min · ` : ''}
+                          {ca.activity?.duration_minutes ? `${ca.activity.duration_minutes} min, ` : ''}
                           {ca.activity?.points ?? 0} points
                         </div>
                       </div>

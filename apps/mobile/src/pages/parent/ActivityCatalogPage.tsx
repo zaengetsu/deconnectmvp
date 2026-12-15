@@ -58,7 +58,7 @@ const ActivityCatalogPage: React.FC = () => {
             Catalogue
           </h1>
           <p style={{ fontSize: 13, color: 'var(--rk-text3)', margin: '5px 0 14px' }}>
-            {activities.length} activités · {categories.length} catégories
+            {activities.length} activités, {categories.length} catégories
           </p>
 
           <div style={{

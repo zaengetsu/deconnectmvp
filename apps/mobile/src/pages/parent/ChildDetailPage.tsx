@@ -35,9 +35,10 @@ const ChildDetailPage: React.FC = () => {
   const [token, setToken] = useState<string | null>(null);
   const [code, setCode] = useState<string | null>(null);
   const [pin, setPin] = useState<string | null>(null);
+  const [failed, setFailed] = useState(false);
 
   const load = () => {
-    childrenService.getChild(childId).then(setChild).catch(e => console.error('[pKid]', e));
+    childrenService.getChild(childId).then(setChild).catch(e => { console.error('[pKid]', e); setFailed(true); });
     activitiesService.getChildActivities(childId).then(a => setActivities(a.slice(0, 6))).catch(() => {});
     gamificationService.getChildBadges(childId).then(b => setBadges(b.slice(0, 8))).catch(() => {});
     gamificationService.getAllTimeStats(childId).then(setStats).catch(() => {});
@@ -45,6 +46,7 @@ const ChildDetailPage: React.FC = () => {
 
   useEffect(load, [childId]);
   useIonViewWillEnter(load);
+  const retry = () => { setFailed(false); load(); };
 
   const createLink = async () => {
     try {
@@ -59,7 +61,47 @@ const ChildDetailPage: React.FC = () => {
   };
 
   if (!child) {
-    return <IonPage><IonContent><div className="rk-app" style={{ padding: 40 }}>Chargement…</div></IonContent></IonPage>;
+    // Même en-tête que la fiche chargée, pour éviter un écran vide collé sous la barre d'état.
+    const bar = (w: number | string, h: number, o = .22): React.CSSProperties => ({
+      width: w, height: h, borderRadius: 999, background: `rgba(255,255,255,${o})`,
+    });
+    return (
+      <IonPage><IonContent fullscreen>
+        <div className="rk-app rk-screen" style={{ minHeight: '100%', background: 'var(--rk-bg)' }}>
+          <RkHero tone="indigo" padding="calc(env(safe-area-inset-top) + 12px) 22px 26px">
+            <button onClick={back} style={{
+              height: 32, padding: '0 13px', borderRadius: 999, background: 'rgba(255,255,255,.18)',
+              color: '#fff', fontSize: 13, fontWeight: 700,
+              display: 'inline-flex', alignItems: 'center', gap: 6, marginBottom: 20,
+            }}>← Enfants</button>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 14 }} aria-busy={!failed}>
+              <div style={{ width: 64, height: 64, borderRadius: '50%', background: 'rgba(255,255,255,.2)', flexShrink: 0 }} />
+              <div style={{ flex: 1, display: 'grid', gap: 9 }}>
+                <div style={bar('55%', 20, .3)} />
+                <div style={bar('38%', 12)} />
+              </div>
+            </div>
+          </RkHero>
+          {failed ? (
+            <div style={{ textAlign: 'center', padding: '40px 24px', color: 'var(--rk-text2)', fontSize: 14 }}>
+              Impossible de charger la fiche de cet enfant.
+              <div style={{ marginTop: 16 }}>
+                <button onClick={retry} style={{
+                  height: 40, padding: '0 20px', borderRadius: 999, background: 'var(--rk-indigo)',
+                  color: '#fff', fontSize: 14, fontWeight: 700,
+                }}>Réessayer</button>
+              </div>
+            </div>
+          ) : (
+            <div style={{ padding: '22px 22px 0', display: 'grid', gap: 14 }} aria-hidden="true">
+              {[96, 140, 72].map((h, i) => (
+                <div key={i} style={{ height: h, borderRadius: 22, background: 'var(--rk-surface2)' }} />
+              ))}
+            </div>
+          )}
+        </div>
+      </IonContent></IonPage>
+    );
   }
 
   const level = gamificationService.calculateLevel(child.total_points);
@@ -114,9 +156,9 @@ const ChildDetailPage: React.FC = () => {
                 {child.display_name}
               </h1>
               <div style={{ fontSize: 13, opacity: .8, marginTop: 3 }}>
-                {child.age} ans · {levelName}
-                {streak > 0 ? ` · série de ${streak} jour${streak > 1 ? 's' : ''}` : ''}
-                {linked && !justLinked ? ' · appareil relié' : ''}
+                {child.age} ans, {levelName}
+                {streak > 0 ? `, série de ${streak} jour${streak > 1 ? 's' : ''}` : ''}
+                {linked && !justLinked ? ', appareil relié' : ''}
               </div>
             </div>
           </div>
@@ -213,7 +255,7 @@ const ChildDetailPage: React.FC = () => {
           {/* ── Badges ────────────────────────────────────────── */}
           {badges.length > 0 && (
             <div>
-              <div style={eyebrow}>BADGES · {badges.length}</div>
+              <div style={eyebrow}>BADGES ({badges.length})</div>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 9 }}>
                 {badges.map((b, i) => (
                   <div key={b.id} style={{

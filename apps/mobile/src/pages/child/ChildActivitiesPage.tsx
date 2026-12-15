@@ -111,7 +111,7 @@ const ChildActivitiesPage: React.FC = () => {
             Mes défis
           </h1>
           <p style={{ fontSize: 13, color: 'var(--rk-text3)', margin: '5px 0 14px' }}>
-            {inProgress} en cours · {doneCount} terminé{doneCount > 1 ? 's' : ''}
+            {inProgress} en cours, {doneCount} terminé{doneCount > 1 ? 's' : ''}
           </p>
           <div style={{ display: 'flex', gap: 5, background: 'var(--rk-surface2)', padding: 4, borderRadius: 13 }}>
             {(['mine', 'catalog'] as const).map(k => (
@@ -131,7 +131,7 @@ const ChildActivitiesPage: React.FC = () => {
           <div style={{ padding: '18px 22px 140px' }}>
             {assigned.length > 0 && (
               <>
-                <div style={eyebrow('var(--rk-indigo)')}>ASSIGNÉS PAR TES PARENTS · {assigned.length}</div>
+                <div style={eyebrow('var(--rk-indigo)')}>ASSIGNÉS PAR TES PARENTS ({assigned.length})</div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 22 }}>
                   {assigned.map(ca => {
                     const st = getCategoryStyle(ca.activity?.category?.slug);
@@ -166,7 +166,7 @@ const ChildActivitiesPage: React.FC = () => {
 
             {chosen.length > 0 && (
               <>
-                <div style={eyebrow()}>TU LES AS CHOISIS · {chosen.length}</div>
+                <div style={eyebrow()}>TU LES AS CHOISIS ({chosen.length})</div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 24 }}>
                   {chosen.map(ca => {
                     const st = getCategoryStyle(ca.activity?.category?.slug);
@@ -212,7 +212,7 @@ const ChildActivitiesPage: React.FC = () => {
 
             {finished.length > 0 && (
               <>
-                <div style={eyebrow()}>TERMINÉS · {finished.length} DERNIERS</div>
+                <div style={eyebrow()}>{finished.length} DERNIERS TERMINÉS</div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                   {finished.map(ca => {
                     const ok = ca.status === 'validated';
@@ -337,7 +337,7 @@ const ChildActivitiesPage: React.FC = () => {
                       Bien joué !
                     </div>
                     <div style={{ fontSize: 13, color: 'var(--rk-text3)', marginTop: 2 }}>
-                      {submitTarget.activity?.title} · {submitTarget.activity?.points ?? 0} points
+                      {submitTarget.activity?.title}, {submitTarget.activity?.points ?? 0} points
                     </div>
                   </div>
                 </div>

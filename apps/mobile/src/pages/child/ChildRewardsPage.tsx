@@ -122,7 +122,7 @@ const ChildRewardsPage: React.FC = () => {
                         <div style={{ flex: 1, minWidth: 0 }}>
                           <div style={{ fontSize: 15, fontWeight: 700, color: 'var(--rk-text)' }}>{r.title}</div>
                           <div style={{ fontSize: 12, color: 'var(--rk-text3)', marginTop: 2 }}>
-                            {r.description || 'Privilège'} · {r.required_points} points
+                            {r.description || 'Privilège'}, {r.required_points} points
                           </div>
                         </div>
                       </div>
@@ -167,7 +167,7 @@ const ChildRewardsPage: React.FC = () => {
                         <div style={{ flex: 1, minWidth: 0 }}>
                           <div style={{ fontSize: 15, fontWeight: 700, color: 'var(--rk-text)' }}>{r.title}</div>
                           <div style={{ fontSize: 12, color: 'var(--rk-text3)', marginTop: 2 }}>
-                            {r.required_points} points · il te manque {missing}
+                            {r.required_points} points, il te manque {missing}
                           </div>
                         </div>
                       </div>

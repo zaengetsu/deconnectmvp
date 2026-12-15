@@ -88,7 +88,7 @@ const ChildrenListPage: React.FC = () => {
                       {child.display_name}
                     </div>
                     <div style={{ fontSize: 12, color: 'var(--rk-text3)', marginTop: 3 }}>
-                      {child.age} ans · appareil {linked ? 'lié' : 'non lié'}
+                      {child.age} ans, appareil {linked ? 'lié' : 'non lié'}
                     </div>
                   </div>
 

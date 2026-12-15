@@ -153,7 +153,7 @@ const ValidationsPage: React.FC = () => {
                       {ca.activity?.title}
                     </div>
                     <div style={{ fontSize: 12, color: 'var(--rk-text3)', marginTop: 2 }}>
-                      {ca.child?.display_name} · {timeAgo(ca.submitted_at)}
+                      {ca.child?.display_name}, {timeAgo(ca.submitted_at)}
                     </div>
                   </div>
 
@@ -196,7 +196,7 @@ const ValidationsPage: React.FC = () => {
                       opacity: processing === ca.id ? .6 : 1,
                     }}
                   >
-                    {processing === ca.id ? '…' : `Valider · +${points} pts`}
+                    {processing === ca.id ? '…' : `Valider (+${points} pts)`}
                   </button>
                   <button
                     onClick={() => { setRejectTarget(ca); setReason(''); }}
@@ -236,7 +236,7 @@ const ValidationsPage: React.FC = () => {
               </div>
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--rk-text)' }}>
-                  {d.title} · {d.ok ? 'validée' : 'refusée'}
+                  {d.title}, {d.ok ? 'validée' : 'refusée'}
                 </div>
                 <div style={{ fontSize: 12, color: 'var(--rk-text2)', marginTop: 2 }}>
                   {d.ok

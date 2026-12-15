@@ -130,7 +130,7 @@ const ChildPointsPage: React.FC = () => {
                     <div style={{ fontSize: 14, fontWeight: current ? 800 : 700, color: 'var(--rk-text)' }}>{lvl.name}</div>
                     <div style={{ fontSize: 11, color: current ? 'var(--rk-text2)' : 'var(--rk-text3)', marginTop: 1 }}>
                       {threshold} point{threshold > 1 ? 's' : ''}
-                      {THEME_UNLOCK[n] ? ` · ${THEME_UNLOCK[n]}` : ''}
+                      {THEME_UNLOCK[n] ? `, ${THEME_UNLOCK[n]}` : ''}
                     </div>
                   </div>
 

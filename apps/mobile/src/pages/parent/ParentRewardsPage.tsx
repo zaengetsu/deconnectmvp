@@ -123,7 +123,7 @@ const ParentRewardsPage: React.FC = () => {
               flex: 1, height: 36, borderRadius: 10, fontSize: 13, fontWeight: 700, textAlign: 'center',
               background: tab === 'mine' ? 'var(--rk-surface)' : 'transparent',
               color: tab === 'mine' ? 'var(--rk-text)' : 'var(--rk-text3)',
-            }}>Les miennes · {rewards.length}</button>
+            }}>Les miennes ({rewards.length})</button>
             <button onClick={() => setTab('catalog')} style={{
               flex: 1, height: 36, borderRadius: 10, fontSize: 13, fontWeight: 700, textAlign: 'center',
               background: tab === 'catalog' ? 'var(--rk-surface)' : 'transparent',
@@ -172,7 +172,7 @@ const ParentRewardsPage: React.FC = () => {
                               {req.reward?.title}
                             </div>
                             <div style={{ fontSize: 12, color: 'var(--rk-text3)', marginTop: 2 }}>
-                              {req.child?.display_name} · {req.reward?.required_points} pts · {timeAgo(req.requested_at)}
+                              {req.child?.display_name}, {req.reward?.required_points} pts, {timeAgo(req.requested_at)}
                             </div>
                           </div>
                         </div>

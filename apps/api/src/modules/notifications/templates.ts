@@ -126,7 +126,7 @@ export const templates = {
       recipientId: child.parentId,
       type: 'activity_completed',
       title: `${child.displayName} a terminé son activité`,
-      body: `${q(a.title)} · +${points} points`,
+      body: `${q(a.title)}, +${points} points`,
       icon: 'review',
       route: `/parent/children/${child.id}`,
       data: { childId: child.id, points },

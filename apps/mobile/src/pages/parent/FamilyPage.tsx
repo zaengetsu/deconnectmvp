@@ -11,7 +11,7 @@ import { RkHeader } from '../../components/rk/RkDecor';
 
 const MEMBER_ROLES = [
   { value: 'co_parent',   label: 'Co-parent' },
-  { value: 'educator',    label: 'Éducateur·rice' },
+  { value: 'educator',    label: 'Éducateur ou éducatrice' },
   { value: 'grandparent', label: 'Grand-parent' },
   { value: 'babysitter',  label: 'Baby-sitter' },
 ] as const;
@@ -122,7 +122,7 @@ const FamilyPageInner: React.FC = () => {
         <div style={{ padding: '18px 22px 60px', display: 'flex', flexDirection: 'column', gap: 22 }}>
 
           <div>
-            <div style={eyebrow}>MEMBRES · {total}</div>
+            <div style={eyebrow}>MEMBRES ({total})</div>
             <div style={{
               background: 'var(--rk-surface)', border: '1px solid var(--rk-border)',
               borderRadius: 20, overflow: 'hidden',

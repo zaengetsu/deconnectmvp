@@ -134,7 +134,7 @@ const VouchersPage: React.FC = () => {
                     <div style={{ fontSize: 16, fontWeight: 800, color: 'var(--rk-text)' }}>{c.offer.title}</div>
                     <div style={{ fontSize: 12, color: 'var(--rk-text3)', marginTop: 3 }}>
                       {c.child ? `Grâce à ${c.child.displayName}` : 'Grâce à toute la famille'}
-                      {dateFr(c.expiresAt ?? c.offer.endsAt) ? ` · jusqu’au ${dateFr(c.expiresAt ?? c.offer.endsAt)}` : ''}
+                      {dateFr(c.expiresAt ?? c.offer.endsAt) ? `, jusqu’au ${dateFr(c.expiresAt ?? c.offer.endsAt)}` : ''}
                     </div>
                   </div>
                   <span style={{ height: 36, padding: '0 14px', borderRadius: 999, background: 'var(--rk-accent)', color: 'var(--rk-accentink)', fontSize: 13, fontWeight: 800, display: 'flex', alignItems: 'center' }}>Voir le bon</span>
@@ -150,7 +150,7 @@ const VouchersPage: React.FC = () => {
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ fontSize: 15, fontWeight: 800, color: 'var(--rk-text)' }}>{p.title}</div>
                     <div style={{ fontSize: 12, color: 'var(--rk-text3)', marginTop: 2 }}>
-                      {p.partner.name} · {p.condition}
+                      {p.partner.name}, {p.condition}
                     </div>
                   </div>
                 </div>

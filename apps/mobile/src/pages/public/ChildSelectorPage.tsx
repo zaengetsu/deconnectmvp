@@ -216,7 +216,7 @@ const ChildSelectorPage: React.FC = () => {
                     {child.display_name}
                   </div>
                   <div style={{ fontSize: 12, color: 'var(--rk-text3)', marginTop: 3 }}>
-                    {child.total_points} pts · niveau {level}
+                    {child.total_points} pts, niveau {level}
                   </div>
                 </button>
               );
