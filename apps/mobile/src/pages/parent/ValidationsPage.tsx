@@ -190,18 +190,19 @@ const ValidationsPage: React.FC = () => {
                     onClick={() => validate(ca)}
                     disabled={processing === ca.id}
                     style={{
-                      flex: 1, height: 46, borderRadius: 999, background: 'var(--rk-indigo)',
-                      color: 'var(--rk-indigofg)', fontSize: 14, fontWeight: 700,
+                      flex: 1, minWidth: 0, minHeight: 46, padding: '6px 14px', borderRadius: 999, background: 'var(--rk-indigo)',
+                      color: 'var(--rk-indigofg)', fontSize: 14, fontWeight: 700, lineHeight: 1.2, textAlign: 'center',
                       display: 'flex', alignItems: 'center', justifyContent: 'center',
                       opacity: processing === ca.id ? .6 : 1,
                     }}
                   >
-                    {processing === ca.id ? '…' : `Valider (+${points} pts)`}
+                    {/* Les points sont déjà affichés dans la pastille de la carte. */}
+                    {processing === ca.id ? '…' : 'Valider'}
                   </button>
                   <button
                     onClick={() => { setRejectTarget(ca); setReason(''); }}
                     style={{
-                      width: 104, height: 46, borderRadius: 999, border: '1.5px solid var(--rk-border)',
+                      width: 96, flexShrink: 0, minHeight: 46, padding: '0 12px', borderRadius: 999, border: '1.5px solid var(--rk-border)',
                       color: 'var(--rk-text)', fontSize: 14, fontWeight: 700,
                       display: 'flex', alignItems: 'center', justifyContent: 'center',
                     }}
@@ -326,7 +327,7 @@ const ValidationsPage: React.FC = () => {
           <button
             onClick={reject}
             disabled={!reason.trim() || !!processing}
-            style={{
+            style={{ padding: '0 14px',
               width: '100%', height: 52, borderRadius: 999, background: 'var(--rk-raspsoft)',
               color: 'var(--rk-rasp)', fontSize: 15, fontWeight: 700,
               display: 'flex', alignItems: 'center', justifyContent: 'center',
@@ -359,7 +360,7 @@ const ValidationsPage: React.FC = () => {
               fontFamily: 'inherit', color: 'var(--rk-text)', lineHeight: 1.5, marginBottom: 18, resize: 'none',
             }}
           />
-          <button onClick={() => void sendReport()} style={{
+          <button onClick={() => void sendReport()} style={{ padding: '0 14px',
             width: '100%', height: 52, borderRadius: 999, background: 'var(--rk-indigo)',
             color: 'var(--rk-indigofg)', fontSize: 15, fontWeight: 700,
             display: 'flex', alignItems: 'center', justifyContent: 'center',

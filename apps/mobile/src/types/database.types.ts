@@ -42,6 +42,8 @@ export interface Child extends BaseEntity {
   auth_user_id?: string | null;
   /** Dernière liaison d'un appareil — migration 031. */
   device_linked_at?: string | null;
+  /** Un PIN existe : sinon le parent le choisit à la bascule vers l'espace enfant. */
+  has_pin?: boolean;
 }
 
 export type ChildInsert = Pick<Child, 'parent_id' | 'display_name' | 'age'> & Partial<Pick<Child, 'avatar_url'>>;

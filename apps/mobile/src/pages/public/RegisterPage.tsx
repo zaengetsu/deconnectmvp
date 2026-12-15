@@ -131,7 +131,7 @@ const RegisterPage: React.FC = () => {
             }}>{error}</div>
           )}
 
-          <button onClick={submit} disabled={!valid || isLoading} style={{
+          <button onClick={submit} disabled={!valid || isLoading} style={{ padding: '0 14px',
             width: '100%', height: 54, borderRadius: 999,
             background: valid ? 'var(--rk-indigo)' : 'var(--rk-surface2)',
             color: valid ? 'var(--rk-indigofg)' : 'var(--rk-text3)',

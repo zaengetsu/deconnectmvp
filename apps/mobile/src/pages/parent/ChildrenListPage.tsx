@@ -113,7 +113,7 @@ const ChildrenListPage: React.FC = () => {
 
           <button
             onClick={() => history.push('/parent/create-child')}
-            style={{
+            style={{ padding: '0 14px',
               display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 9,
               width: '100%', height: 56, borderRadius: 20, border: '1.5px dashed var(--rk-border)',
               color: 'var(--rk-text2)', fontSize: 14, fontWeight: 700, marginTop: 6,

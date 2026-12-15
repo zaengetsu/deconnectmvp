@@ -196,7 +196,7 @@ const AssignActivitiesPage: React.FC = () => {
             padding: '14px 22px 18px',
             background: 'var(--rk-surface)', borderTop: '1px solid var(--rk-border)',
           }}>
-            <button onClick={assign} disabled={saving} style={{
+            <button onClick={assign} disabled={saving} style={{ padding: '0 14px',
               width: '100%', height: 52, borderRadius: 999, background: 'var(--rk-indigo)',
               color: 'var(--rk-indigofg)', fontSize: 15, fontWeight: 700,
               display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,

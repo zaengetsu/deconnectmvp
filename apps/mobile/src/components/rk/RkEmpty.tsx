@@ -53,14 +53,14 @@ const RkEmpty: React.FC<{
     )}
 
     {cta && (
-      <button onClick={cta.onClick} style={{
+      <button onClick={cta.onClick} style={{ padding: '0 14px',
         marginTop: 18, width: '100%', height: 50, borderRadius: 999,
         background: 'var(--rk-indigo)', color: 'var(--rk-indigofg)', fontSize: 14, fontWeight: 700,
         display: 'flex', alignItems: 'center', justifyContent: 'center',
       }}>{cta.label}</button>
     )}
     {secondary && (
-      <button onClick={secondary.onClick} style={{
+      <button onClick={secondary.onClick} style={{ padding: '0 14px',
         marginTop: 8, width: '100%', height: 44, borderRadius: 999,
         color: 'var(--rk-text2)', fontSize: 13, fontWeight: 700,
         display: 'flex', alignItems: 'center', justifyContent: 'center',

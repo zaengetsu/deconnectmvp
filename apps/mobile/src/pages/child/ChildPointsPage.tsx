@@ -93,7 +93,7 @@ const ChildPointsPage: React.FC = () => {
         <div style={{ padding: '12px 22px 0' }}>
           <div style={{ display: 'flex', gap: 5, background: 'var(--rk-surface2)', padding: 4, borderRadius: 13 }}>
             {([['levels', 'Niveaux'], ['badges', 'Badges'], ['history', 'Historique']] as const).map(([k, label]) => (
-              <button key={k} onClick={() => setTab(k)} style={{
+              <button key={k} onClick={() => setTab(k)} style={{ padding: '0 14px',
                 flex: 1, height: 36, borderRadius: 10, fontSize: 13, fontWeight: 700, textAlign: 'center',
                 background: tab === k ? 'var(--rk-surface)' : 'transparent',
                 color: tab === k ? 'var(--rk-text)' : 'var(--rk-text3)',

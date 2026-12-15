@@ -46,6 +46,37 @@ describe('Familles : profil, enfants, co-parents', () => {
     await h.http.post('/v1/auth/child/link').send({ code: first.body.code, pin: '1234' }).expect(400);
   });
 
+  it('PIN choisi par le parent : un enfant jamais relié peut ouvrir son espace, le hash ne sort pas', async () => {
+    const parent = await registerParent(h);
+    const id = await createChild(h, parent, 'Léo', 8);
+    const before = await h.http.get(`/v1/children/${id}`).set(auth(parent.token)).expect(200);
+    expect(before.body).toMatchObject({ hasPin: false });
+    expect(before.body).not.toHaveProperty('pinHash');
+    await h.http.post('/v1/auth/child/login').send({ childId: id, pin: '1234' }).expect(400);
+
+    await h.http.put(`/v1/children/${id}/pin`).set(auth(parent.token)).send({ pin: '12a4' }).expect(400);
+    await h.http.put(`/v1/children/${id}/pin`).set(auth(parent.token)).send({ pin: '4321' }).expect(200);
+    const list = await h.http.get('/v1/children').set(auth(parent.token)).expect(200);
+    expect(list.body[0]).toMatchObject({ id, hasPin: true });
+    expect(list.body[0]).not.toHaveProperty('pinHash');
+    await h.http.post('/v1/auth/child/login').send({ childId: id, pin: '1234' }).expect(401);
+    const ok = await h.http.post('/v1/auth/child/login').send({ childId: id, pin: '4321' }).expect(200);
+    expect(ok.body.child.id).toBe(id);
+
+    // Changer le PIN lève aussi le blocage après trop d'essais (recours en cas d'oubli).
+    await h.prisma.child.update({ where: { id }, data: { pinLockedUntil: new Date('2099-01-01'), failedPinAttempts: 0 } });
+    await h.http.put(`/v1/children/${id}/pin`).set(auth(parent.token)).send({ pin: '5555' }).expect(200);
+    await h.http.post('/v1/auth/child/login').send({ childId: id, pin: '5555' }).expect(200);
+  });
+
+  it('PIN : réservé au parent de l’enfant', async () => {
+    const a = await familyWithChild(h);
+    const b = await registerParent(h);
+    await h.http.put(`/v1/children/${a.childId}/pin`).set(auth(b.token)).send({ pin: '1111' }).expect(404);
+    await h.http.put(`/v1/children/${a.childId}/pin`).set(auth(a.child.token)).send({ pin: '1111' }).expect(403);
+    await h.http.put(`/v1/children/${a.childId}/pin`).send({ pin: '1111' }).expect(401);
+  });
+
   it('les routes parent sont interdites aux enfants et aux autres familles', async () => {
     const a = await familyWithChild(h);
     const b = await registerParent(h);

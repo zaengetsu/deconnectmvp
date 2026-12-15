@@ -115,7 +115,7 @@ const ChildActivitiesPage: React.FC = () => {
           </p>
           <div style={{ display: 'flex', gap: 5, background: 'var(--rk-surface2)', padding: 4, borderRadius: 13 }}>
             {(['mine', 'catalog'] as const).map(k => (
-              <button key={k} onClick={() => setTab(k)} style={{
+              <button key={k} onClick={() => setTab(k)} style={{ padding: '0 14px',
                 flex: 1, height: 36, borderRadius: 10, fontSize: 13, fontWeight: 700, textAlign: 'center',
                 background: tab === k ? 'var(--rk-surface)' : 'transparent',
                 color: tab === k ? 'var(--rk-text)' : 'var(--rk-text3)',
@@ -296,7 +296,7 @@ const ChildActivitiesPage: React.FC = () => {
                     <div style={{ fontSize: 12, fontWeight: 800, color: 'var(--rk-text)', margin: '6px 0 10px' }}>
                       {a.points} points
                     </div>
-                    <button onClick={() => take(a)} disabled={taking === a.id} style={{
+                    <button onClick={() => take(a)} disabled={taking === a.id} style={{ padding: '0 14px',
                       width: '100%', height: 36, borderRadius: 999, background: 'var(--rk-accent)',
                       color: 'var(--rk-accentink)', fontSize: 13, fontWeight: 800,
                       display: 'flex', alignItems: 'center', justifyContent: 'center',
@@ -365,7 +365,7 @@ const ChildActivitiesPage: React.FC = () => {
                   }}
                 />
 
-                <button onClick={submit} disabled={submitting} style={{
+                <button onClick={submit} disabled={submitting} style={{ padding: '0 14px',
                   width: '100%', height: 52, borderRadius: 999, background: 'var(--rk-accent)',
                   color: 'var(--rk-accentink)', fontSize: 15, fontWeight: 800,
                   display: 'flex', alignItems: 'center', justifyContent: 'center',

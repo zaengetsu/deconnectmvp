@@ -68,6 +68,9 @@ export type ChildLinkInput = z.infer<typeof ChildLinkInput>;
 export const ChildPinLoginInput = z.object({ childId: uuid, pin, deviceId: z.string().max(200).optional() });
 export type ChildPinLoginInput = z.infer<typeof ChildPinLoginInput>;
 
+export const SetChildPinInput = z.object({ pin });
+export type SetChildPinInput = z.infer<typeof SetChildPinInput>;
+
 export const AcceptPartnerInvitationInput = z.object({
   token: z.string().min(20),
   fullName: z.string().trim().min(1).max(120),

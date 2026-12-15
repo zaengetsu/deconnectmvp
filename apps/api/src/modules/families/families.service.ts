@@ -3,7 +3,7 @@ import type { CreateChildInput, CreateFamilyInvitationInput, UpdateChildInput, U
 import { AccessService } from '../../platform/auth/access.service';
 import { actorOf, type Principal, type UserPrincipal } from '../../platform/auth/principal';
 import { Clock } from '../../platform/clock';
-import { normalizeShortCode, randomHex, shortCode } from '../../platform/crypto';
+import { hashSecret, normalizeShortCode, randomHex, shortCode } from '../../platform/crypto';
 import { EventBus } from '../../platform/events/event-bus';
 import { badRequest, conflict, notFound } from '../../platform/http/errors';
 import { PrismaService } from '../../platform/prisma/prisma.service';
@@ -45,17 +45,18 @@ export class FamiliesService {
 
   // ─── Enfants ───────────────────────────────────────────────────────────────
 
-  listChildren(p: UserPrincipal) {
-    return this.prisma.child.findMany({
+  async listChildren(p: UserPrincipal) {
+    const rows = await this.prisma.child.findMany({
       where: { parentId: p.userId, isActive: true },
       orderBy: { createdAt: 'asc' },
       select: childSelect,
     });
+    return rows.map(presentChild);
   }
 
   async getChild(p: Principal, childId: string) {
     await this.access.assertCanReadChild(p, childId);
-    return this.prisma.child.findUniqueOrThrow({ where: { id: childId }, select: childSelect });
+    return presentChild(await this.prisma.child.findUniqueOrThrow({ where: { id: childId }, select: childSelect }));
   }
 
   async createChild(p: UserPrincipal, input: CreateChildInput) {
@@ -80,13 +81,28 @@ export class FamiliesService {
         payload: { childId: child.id, parentId: p.userId },
         actor: { kind: 'parent', id: p.userId },
       });
-      return child;
+      return presentChild(child);
     });
   }
 
   async updateChild(p: UserPrincipal, childId: string, input: UpdateChildInput) {
     await this.access.assertParentOwnsChild(p.userId, childId);
-    return this.prisma.child.update({ where: { id: childId }, data: input, select: childSelect });
+    return presentChild(await this.prisma.child.update({ where: { id: childId }, data: input, select: childSelect }));
+  }
+
+  /**
+   * Le parent choisit (ou change) le PIN de son enfant. Sans lui, un enfant dont l'appareil n'a
+   * jamais été relié ne pouvait pas ouvrir son espace sur le téléphone du parent (PIN_NOT_SET).
+   * Le blocage après erreurs est levé : c'est aussi le recours en cas de PIN oublié.
+   */
+  async setChildPin(p: UserPrincipal, childId: string, pin: string) {
+    await this.access.assertParentOwnsChild(p.userId, childId);
+    const pinHash = await hashSecret(pin);
+    await this.prisma.child.update({
+      where: { id: childId },
+      data: { pinHash, failedPinAttempts: 0, pinLockedUntil: null },
+    });
+    return { success: true };
   }
 
   /** Suppression douce : l'historique est conservé, l'appareil est déconnecté. */
@@ -218,4 +234,10 @@ export const childSelect = {
   deviceLinkedAt: true,
   isActive: true,
   createdAt: true,
+  pinHash: true,
 } as const;
+
+/** Le hash du PIN ne sort jamais de l'API : seule sa présence est exposée (`hasPin`). */
+function presentChild<T extends { pinHash: string | null }>({ pinHash, ...child }: T) {
+  return { ...child, hasPin: pinHash !== null };
+}

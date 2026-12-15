@@ -77,7 +77,7 @@ const ForgotPasswordPage: React.FC = () => {
               C'est envoyé. Ouvrez votre boîte mail et suivez le lien.
             </div>
           ) : (
-            <button onClick={submit} disabled={isLoading || !email.includes('@')} style={{
+            <button onClick={submit} disabled={isLoading || !email.includes('@')} style={{ padding: '0 14px',
               width: '100%', height: 54, borderRadius: 999,
               background: email.includes('@') ? 'var(--rk-indigo)' : 'var(--rk-surface2)',
               color: email.includes('@') ? 'var(--rk-indigofg)' : 'var(--rk-text3)',

@@ -1,8 +1,9 @@
-import { Body, Controller, Delete, Get, HttpCode, Module, Param, ParseUUIDPipe, Patch, Post } from '@nestjs/common';
+import { Body, Controller, Delete, Get, HttpCode, Module, Param, ParseUUIDPipe, Patch, Post, Put } from '@nestjs/common';
 import {
   AcceptFamilyInvitationInput,
   CreateChildInput,
   CreateFamilyInvitationInput,
+  SetChildPinInput,
   UpdateChildInput,
   UpdateProfileInput,
 } from '@rekonect/contracts';
@@ -57,6 +58,11 @@ export class FamiliesController {
   @Post('children/:id/link-code')
   linkCode(@CurrentPrincipal() p: UserPrincipal, @Param('id', ParseUUIDPipe) id: string) {
     return this.families.createLinkCode(p, id);
+  }
+
+  @Put('children/:id/pin')
+  setPin(@CurrentPrincipal() p: UserPrincipal, @Param('id', ParseUUIDPipe) id: string, @Body(zod(SetChildPinInput)) body: SetChildPinInput) {
+    return this.families.setChildPin(p, id, body.pin);
   }
 
   @Delete('children/:id/sessions')

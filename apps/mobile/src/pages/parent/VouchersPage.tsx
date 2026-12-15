@@ -115,7 +115,7 @@ const VouchersPage: React.FC = () => {
                 <button
                   onClick={() => enable(true)}
                   disabled={busy || postalCode.length !== 5}
-                  style={{ width: '100%', height: 50, borderRadius: 999, background: 'var(--rk-indigo)', color: 'var(--rk-indigofg)', fontSize: 15, fontWeight: 700, opacity: postalCode.length === 5 ? 1 : 0.5 }}
+                  style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: '0 18px', width: '100%', height: 50, borderRadius: 999, background: 'var(--rk-indigo)', color: 'var(--rk-indigofg)', fontSize: 15, fontWeight: 700, opacity: postalCode.length === 5 ? 1 : 0.5 }}
                 >
                   {busy ? '…' : 'Activer'}
                 </button>
@@ -199,7 +199,7 @@ const VouchersPage: React.FC = () => {
                 {open.code && <div style={{ fontFamily: 'ui-monospace,Menlo,monospace', fontSize: 24, fontWeight: 800, letterSpacing: '.08em', color: 'var(--rk-text)' }}>{open.code}</div>}
                 {open.offer.terms && <div style={{ fontSize: 12, color: 'var(--rk-text3)', lineHeight: 1.5, textAlign: 'center' }}>{open.offer.terms}</div>}
                 {open.offer.redemptionMethod === 'online_code' && (
-                  <button onClick={() => markUsed(open)} disabled={busy} style={{ width: '100%', height: 50, borderRadius: 999, border: '1.5px solid var(--rk-border)', color: 'var(--rk-text)', fontSize: 15, fontWeight: 700 }}>
+                  <button onClick={() => markUsed(open)} disabled={busy} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: '0 18px', width: '100%', height: 50, borderRadius: 999, border: '1.5px solid var(--rk-border)', color: 'var(--rk-text)', fontSize: 15, fontWeight: 700 }}>
                     J’ai utilisé ce code
                   </button>
                 )}

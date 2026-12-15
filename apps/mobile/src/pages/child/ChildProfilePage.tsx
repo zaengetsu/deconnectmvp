@@ -170,7 +170,7 @@ const ChildProfilePage: React.FC = () => {
             </button>
           </div>
 
-          <button onClick={handleExit} style={{
+          <button onClick={handleExit} style={{ padding: '0 14px',
             width: '100%', height: 50, borderRadius: 999, border: '1.5px solid var(--rk-border)',
             color: 'var(--rk-text2)', fontSize: 14, fontWeight: 700,
             display: 'flex', alignItems: 'center', justifyContent: 'center',
@@ -196,7 +196,7 @@ const ChildProfilePage: React.FC = () => {
           <button
             onClick={handleSaveAvatar}
             disabled={saving || !tempAvatar}
-            style={{
+            style={{ padding: '0 14px',
               width: '100%', height: 50, borderRadius: 999,
               background: saving || !tempAvatar ? 'var(--rk-surface2)' : 'var(--rk-accent)',
               color: saving || !tempAvatar ? 'var(--rk-text3)' : 'var(--rk-accentink)',

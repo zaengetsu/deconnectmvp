@@ -189,12 +189,12 @@ const FamilyPageInner: React.FC = () => {
               }}>{token}</div>
               <div style={{ fontSize: 12, color: 'var(--rk-text3)', marginTop: 8 }}>Valable 48 heures</div>
               <div style={{ display: 'flex', gap: 8, marginTop: 18 }}>
-                <button onClick={share} style={{
+                <button onClick={share} style={{ padding: '0 14px',
                   flex: 1, height: 44, borderRadius: 999, background: 'var(--rk-indigo)',
                   color: 'var(--rk-indigofg)', fontSize: 14, fontWeight: 700,
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                 }}>Partager</button>
-                <button onClick={copyCode} style={{
+                <button onClick={copyCode} style={{ padding: '0 14px',
                   width: 100, height: 44, borderRadius: 999, border: '1.5px solid var(--rk-border)',
                   color: 'var(--rk-text)', fontSize: 14, fontWeight: 700,
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
@@ -202,7 +202,7 @@ const FamilyPageInner: React.FC = () => {
               </div>
             </div>
           ) : (
-            <button onClick={() => setSheetOpen(true)} style={{
+            <button onClick={() => setSheetOpen(true)} style={{ padding: '0 14px',
               width: '100%', height: 52, borderRadius: 999, border: '1.5px dashed var(--rk-border)',
               color: 'var(--rk-text2)', fontSize: 14, fontWeight: 700,
               display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 9,
@@ -241,7 +241,7 @@ const FamilyPageInner: React.FC = () => {
             }}
           />
 
-          <button onClick={() => { createInvite(); setSheetOpen(false); }} disabled={creating} style={{
+          <button onClick={() => { createInvite(); setSheetOpen(false); }} disabled={creating} style={{ padding: '0 14px',
             width: '100%', height: 52, borderRadius: 999, background: 'var(--rk-indigo)',
             color: 'var(--rk-indigofg)', fontSize: 15, fontWeight: 700,
             display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: creating ? .6 : 1,

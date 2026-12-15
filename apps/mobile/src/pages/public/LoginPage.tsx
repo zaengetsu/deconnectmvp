@@ -103,7 +103,7 @@ const LoginPage: React.FC = () => {
           <button
             onClick={submit}
             disabled={isLoading || !email || !password}
-            style={{
+            style={{ padding: '0 14px',
               width: '100%', height: 54, borderRadius: 999,
               background: email && password ? 'var(--rk-indigo)' : 'var(--rk-surface2)',
               color: email && password ? 'var(--rk-indigofg)' : 'var(--rk-text3)',

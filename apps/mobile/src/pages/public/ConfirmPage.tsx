@@ -71,7 +71,7 @@ const ConfirmPage: React.FC = () => {
           </p>
 
           {status === 'error' && (
-            <button onClick={() => history.replace('/login')} style={{
+            <button onClick={() => history.replace('/login')} style={{ padding: '0 14px',
               width: '100%', maxWidth: 300, height: 54, borderRadius: 999, marginTop: 26,
               background: 'var(--rk-indigo)', color: 'var(--rk-indigofg)',
               fontSize: 15, fontWeight: 700,

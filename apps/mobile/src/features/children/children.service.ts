@@ -41,6 +41,11 @@ export const childrenService = {
     await api('DELETE', `/v1/children/${childId}`);
   },
 
+  /** Le parent choisit ou change le PIN de l'enfant (bascule sur son téléphone, PIN oublié). */
+  async setPin(childId: string, pin: string): Promise<void> {
+    await api('PUT', `/v1/children/${childId}/pin`, { pin });
+  },
+
   /** QR + code court pour relier l'appareil de l'enfant (15 min). */
   async createLinkCode(childId: string): Promise<{ token: string; code: string; expiresAt: string }> {
     return api('POST', `/v1/children/${childId}/link-code`);

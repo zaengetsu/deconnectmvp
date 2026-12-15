@@ -92,7 +92,8 @@ const CreateRewardPage: React.FC = () => {
                 const on = category === key;
                 return (
                   <button key={key} onClick={() => setCategory(key)} style={{
-                    height: 44, borderRadius: 13, fontSize: 13, fontWeight: 700,
+                    minHeight: 44, padding: '6px 12px', borderRadius: 13, fontSize: 13, fontWeight: 700,
+                    lineHeight: 1.2, textAlign: 'center',
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                     background: on ? 'var(--rk-accent)' : 'var(--rk-surface)',
                     border: on ? 'none' : '1px solid var(--rk-border)',
@@ -153,7 +154,7 @@ const CreateRewardPage: React.FC = () => {
             <div>
               <div style={{ ...label, marginBottom: 9 }}>Pour qui ?</div>
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-                <button onClick={() => setChildId(null)} style={{
+                <button onClick={() => setChildId(null)} style={{ padding: '0 14px',
                   flex: '1 1 45%', display: 'flex', alignItems: 'center', justifyContent: 'center',
                   height: 52, borderRadius: 14,
                   border: `1.5px solid ${childId === null ? 'var(--rk-accent)' : 'var(--rk-border)'}`,
@@ -203,7 +204,7 @@ const CreateRewardPage: React.FC = () => {
           <button
             onClick={submit}
             disabled={saving || title.trim().length < 3}
-            style={{
+            style={{ padding: '0 14px',
               width: '100%', height: 52, borderRadius: 999, marginTop: 4,
               background: title.trim().length >= 3 ? 'var(--rk-indigo)' : 'var(--rk-surface2)',
               color: title.trim().length >= 3 ? 'var(--rk-indigofg)' : 'var(--rk-text3)',

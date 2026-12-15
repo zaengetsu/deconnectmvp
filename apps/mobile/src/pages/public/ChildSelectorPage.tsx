@@ -27,6 +27,10 @@ const ChildSelectorPage: React.FC = () => {
   const [pin, setPin] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  // « enter » : l'enfant tape son PIN. « create » puis « confirm » : le parent, connecté, choisit le
+  // PIN d'un enfant qui n'en a pas encore (appareil jamais relié) ou en remet un s'il est oublié.
+  const [mode, setMode] = useState<'enter' | 'create' | 'confirm'>('enter');
+  const [firstPin, setFirstPin] = useState('');
 
   const canList = !!user && !user.is_anonymous;
 
@@ -47,10 +51,52 @@ const ChildSelectorPage: React.FC = () => {
     setPin(prev => prev + d);
   };
 
+  const openProfile = (child: Child) => {
+    setPending(child);
+    setPin('');
+    setFirstPin('');
+    setError(null);
+    setMode(canList && child.has_pin === false ? 'create' : 'enter');
+  };
+
+  const closeProfile = () => {
+    setPending(null);
+    setPin('');
+    setFirstPin('');
+    setError(null);
+    setMode('enter');
+  };
+
   const validate = async () => {
     if (!pending || pin.length < 4 || submitting) return;
-    setSubmitting(true);
     setError(null);
+
+    if (mode === 'create') {
+      setFirstPin(pin);
+      setPin('');
+      setMode('confirm');
+      return;
+    }
+    if (mode === 'confirm') {
+      if (pin !== firstPin) {
+        setPin('');
+        setFirstPin('');
+        setMode('create');
+        setError('Les deux codes ne correspondent pas. Recommence.');
+        return;
+      }
+      setSubmitting(true);
+      try {
+        await childrenService.setPin(pending.id, pin);
+      } catch {
+        setSubmitting(false);
+        setPin('');
+        setError("Le code n'a pas pu être enregistré. Réessaie.");
+        return;
+      }
+    } else {
+      setSubmitting(true);
+    }
 
     const result = await childSession.login(pending.id, pin);
     if (result.success && result.child) {
@@ -64,6 +110,7 @@ const ChildSelectorPage: React.FC = () => {
 
     setPin('');
     setSubmitting(false);
+    if (mode === 'confirm') setMode('enter');
     setError(
       result.locked_until
         ? result.error ?? 'Profil verrouillé quelques minutes.'
@@ -98,10 +145,14 @@ const ChildSelectorPage: React.FC = () => {
               }}>{pending.display_name[0]?.toUpperCase()}</div>
             )}
             <h1 style={{ fontSize: 24, fontWeight: 800, letterSpacing: '-.03em', margin: 0, color: 'var(--rk-text)' }}>
-              Bonjour {pending.display_name}
+              {mode === 'enter' ? `Bonjour ${pending.display_name}` : `Code de ${pending.display_name}`}
             </h1>
-            <p style={{ fontSize: 14, color: 'var(--rk-text3)', margin: '7px 0 0' }}>
-              Entre ton code à 4 chiffres
+            <p style={{ fontSize: 14, color: 'var(--rk-text3)', margin: '7px 0 0', lineHeight: 1.45 }}>
+              {mode === 'enter'
+                ? 'Entre ton code à 4 chiffres'
+                : mode === 'create'
+                  ? `Choisissez un code à 4 chiffres : ${pending.display_name} l'utilisera pour ouvrir son espace.`
+                  : 'Tapez le même code une seconde fois.'}
             </p>
           </div>
 
@@ -153,7 +204,14 @@ const ChildSelectorPage: React.FC = () => {
             L'espace parent sera fermé sur cet appareil.
           </p>
 
-          <button onClick={() => { setPending(null); setPin(''); setError(null); }} style={{
+          {canList && mode === 'enter' && (
+            <button onClick={() => { setMode('create'); setPin(''); setFirstPin(''); setError(null); }} style={{
+              display: 'block', margin: '14px auto 0', padding: '8px 14px',
+              fontSize: 13, fontWeight: 700, color: 'var(--rk-indigo)',
+            }}>Code oublié ? En choisir un nouveau</button>
+          )}
+
+          <button onClick={closeProfile} style={{ padding: '0 14px',
             width: '100%', height: 52, borderRadius: 999, marginTop: 16,
             border: '1.5px solid var(--rk-border)', color: 'var(--rk-text2)',
             fontSize: 14, fontWeight: 700,
@@ -195,7 +253,7 @@ const ChildSelectorPage: React.FC = () => {
               const isImg = child.avatar_url?.startsWith('/images/avatars/');
               const level = gamificationService.calculateLevel(child.total_points);
               return (
-                <button key={child.id} onClick={() => { setPending(child); setPin(''); setError(null); }} style={{
+                <button key={child.id} onClick={() => openProfile(child)} style={{
                   background: 'var(--rk-surface)', border: '1px solid var(--rk-border)',
                   borderRadius: 24, padding: '22px 16px', textAlign: 'center',
                 }}>
@@ -224,7 +282,7 @@ const ChildSelectorPage: React.FC = () => {
           </div>
         )}
 
-        <button onClick={() => history.push('/parent/dashboard')} style={{
+        <button onClick={() => history.push('/parent/dashboard')} style={{ padding: '0 14px',
           width: '100%', height: 52, borderRadius: 999, border: '1.5px solid var(--rk-border)',
           color: 'var(--rk-text2)', fontSize: 14, fontWeight: 700,
           display: 'flex', alignItems: 'center', justifyContent: 'center',

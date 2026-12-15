@@ -118,12 +118,12 @@ const OnboardingPage: React.FC = () => {
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 9 }}>
               <button onClick={() => history.push('/register')} style={cta}>Créer un compte parent</button>
-              <button onClick={() => history.push('/child-link')} style={{
+              <button onClick={() => history.push('/child-link')} style={{ padding: '0 14px',
                 width: '100%', height: 52, borderRadius: 999, border: '1.5px solid var(--rk-border)',
                 color: 'var(--rk-text)', fontSize: 15, fontWeight: 700,
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
               }}>Je suis un enfant</button>
-              <button onClick={() => history.push('/login')} style={{
+              <button onClick={() => history.push('/login')} style={{ padding: '0 14px',
                 width: '100%', height: 40, fontSize: 14, fontWeight: 600, color: 'var(--rk-text3)',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
               }}>J'ai déjà un compte</button>

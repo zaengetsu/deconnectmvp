@@ -256,7 +256,7 @@ const SettingsPage: React.FC = () => {
             </div>
           </div>
 
-          <button onClick={logout} style={{
+          <button onClick={logout} style={{ padding: '0 14px',
             width: '100%', height: 50, borderRadius: 999, background: 'var(--rk-raspsoft)',
             color: 'var(--rk-rasp)', fontSize: 14, fontWeight: 700,
             display: 'flex', alignItems: 'center', justifyContent: 'center',

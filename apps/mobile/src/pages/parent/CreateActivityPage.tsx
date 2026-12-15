@@ -162,7 +162,7 @@ const CreateActivityPage: React.FC = () => {
               {DIFFICULTIES.map(d => {
                 const on = difficulty === d.key;
                 return (
-                  <button key={d.key} onClick={() => setDifficulty(d.key)} style={{
+                  <button key={d.key} onClick={() => setDifficulty(d.key)} style={{ padding: '0 14px',
                     flex: 1, height: 42, borderRadius: 12, fontSize: 13, fontWeight: 700,
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                     background: on ? d.tint : 'var(--rk-surface)',
@@ -184,7 +184,7 @@ const CreateActivityPage: React.FC = () => {
           <button
             onClick={submit}
             disabled={saving || title.trim().length < 3}
-            style={{
+            style={{ padding: '0 14px',
               width: '100%', height: 52, borderRadius: 999, marginTop: 4,
               background: title.trim().length >= 3 ? 'var(--rk-indigo)' : 'var(--rk-surface2)',
               color: title.trim().length >= 3 ? 'var(--rk-indigofg)' : 'var(--rk-text3)',

@@ -136,7 +136,7 @@ const ChildRewardsPage: React.FC = () => {
                         <button
                           onClick={() => handleRequest(r)}
                           disabled={requesting === r.id}
-                          style={{
+                          style={{ padding: '0 14px',
                             width: '100%', height: 44, borderRadius: 999, background: 'var(--rk-accent)',
                             color: 'var(--rk-accentink)', fontSize: 14, fontWeight: 800,
                             display: 'flex', alignItems: 'center', justifyContent: 'center',

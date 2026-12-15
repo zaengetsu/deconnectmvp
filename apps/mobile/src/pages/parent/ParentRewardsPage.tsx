@@ -119,12 +119,12 @@ const ParentRewardsPage: React.FC = () => {
             Ce que les points permettent d'obtenir
           </p>
           <div style={{ display: 'flex', gap: 5, background: 'var(--rk-surface2)', padding: 4, borderRadius: 13 }}>
-            <button onClick={() => setTab('mine')} style={{
+            <button onClick={() => setTab('mine')} style={{ padding: '0 14px',
               flex: 1, height: 36, borderRadius: 10, fontSize: 13, fontWeight: 700, textAlign: 'center',
               background: tab === 'mine' ? 'var(--rk-surface)' : 'transparent',
               color: tab === 'mine' ? 'var(--rk-text)' : 'var(--rk-text3)',
             }}>Les miennes ({rewards.length})</button>
-            <button onClick={() => setTab('catalog')} style={{
+            <button onClick={() => setTab('catalog')} style={{ padding: '0 14px',
               flex: 1, height: 36, borderRadius: 10, fontSize: 13, fontWeight: 700, textAlign: 'center',
               background: tab === 'catalog' ? 'var(--rk-surface)' : 'transparent',
               color: tab === 'catalog' ? 'var(--rk-text)' : 'var(--rk-text3)',
@@ -177,13 +177,13 @@ const ParentRewardsPage: React.FC = () => {
                           </div>
                         </div>
                         <div style={{ display: 'flex', gap: 8 }}>
-                          <button onClick={() => approve(req)} disabled={processing === req.id} style={{
+                          <button onClick={() => approve(req)} disabled={processing === req.id} style={{ padding: '0 14px',
                             flex: 1, height: 44, borderRadius: 999, background: 'var(--rk-indigo)',
                             color: 'var(--rk-indigofg)', fontSize: 14, fontWeight: 700,
                             display: 'flex', alignItems: 'center', justifyContent: 'center',
                             opacity: processing === req.id ? .6 : 1,
                           }}>Accorder</button>
-                          <button onClick={() => decline(req)} disabled={processing === req.id} style={{
+                          <button onClick={() => decline(req)} disabled={processing === req.id} style={{ padding: '0 14px',
                             width: 100, height: 44, borderRadius: 999, border: '1.5px solid var(--rk-border)',
                             color: 'var(--rk-text)', fontSize: 14, fontWeight: 700,
                             display: 'flex', alignItems: 'center', justifyContent: 'center',
@@ -238,7 +238,7 @@ const ParentRewardsPage: React.FC = () => {
               )}
             </div>
 
-            <button onClick={() => history.push('/parent/create-reward')} style={{
+            <button onClick={() => history.push('/parent/create-reward')} style={{ padding: '0 14px',
               width: '100%', height: 52, borderRadius: 999, border: '1.5px dashed var(--rk-border)',
               color: 'var(--rk-text2)', fontSize: 14, fontWeight: 700,
               display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 9,

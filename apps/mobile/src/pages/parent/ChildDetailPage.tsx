@@ -173,12 +173,12 @@ const ChildDetailPage: React.FC = () => {
           </div>
 
           <div style={{ display: 'flex', gap: 8, marginTop: 20 }}>
-            <button onClick={() => history.push(`/parent/children/${childId}/assign`)} style={{
+            <button onClick={() => history.push(`/parent/children/${childId}/assign`)} style={{ padding: '0 14px',
               flex: 1, height: 42, borderRadius: 999, background: '#fff', color: 'var(--rk-indigo)',
               fontSize: 13, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center',
             }}>Assigner</button>
             {!linked && (
-              <button onClick={createLink} style={{
+              <button onClick={createLink} style={{ padding: '0 14px',
                 flex: 1, height: 42, borderRadius: 999, background: 'rgba(255,255,255,.18)', color: '#fff',
                 fontSize: 13, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center',
               }}>Relier son téléphone</button>
@@ -407,7 +407,7 @@ const ChildDetailPage: React.FC = () => {
               </div>
             </div>
           )}
-          <button onClick={closeSheet} style={{
+          <button onClick={closeSheet} style={{ padding: '0 14px',
             width: '100%', height: 50, borderRadius: 999, background: 'var(--rk-indigo)',
             color: 'var(--rk-indigofg)', fontSize: 15, fontWeight: 700,
             display: 'flex', alignItems: 'center', justifyContent: 'center',

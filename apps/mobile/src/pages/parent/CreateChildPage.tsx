@@ -133,7 +133,7 @@ const CreateChildPage: React.FC = () => {
           <button
             onClick={submit}
             disabled={loading || !displayName.trim()}
-            style={{
+            style={{ padding: '0 14px',
               width: '100%', height: 52, borderRadius: 999,
               background: displayName.trim() ? 'var(--rk-indigo)' : 'var(--rk-surface2)',
               color: displayName.trim() ? 'var(--rk-indigofg)' : 'var(--rk-text3)',

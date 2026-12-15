@@ -108,7 +108,7 @@ const AccountPage: React.FC = () => {
     fontSize: 11, fontWeight: 700, letterSpacing: '.12em', color: 'var(--rk-text3)', margin: '0 0 12px',
   };
   const cta = (active: boolean): React.CSSProperties => ({
-    width: '100%', height: 48, borderRadius: 999, marginTop: 12,
+    padding: '0 18px', width: '100%', height: 48, borderRadius: 999, marginTop: 12,
     background: active ? 'var(--rk-indigo)' : 'var(--rk-surface2)',
     color: active ? 'var(--rk-indigofg)' : 'var(--rk-text3)',
     fontSize: 14, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center',
@@ -188,7 +188,7 @@ const AccountPage: React.FC = () => {
                   Supprime définitivement votre compte et les données de votre famille.
                 </div>
                 <button onClick={() => setDeleting(true)} style={{
-                  width: '100%', height: 48, borderRadius: 999, marginTop: 12,
+                  display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: '0 18px', width: '100%', height: 48, borderRadius: 999, marginTop: 12,
                   background: 'var(--rk-raspsoft)', color: 'var(--rk-rasp)', fontSize: 14, fontWeight: 700,
                 }}>
                   Supprimer mon compte
@@ -208,7 +208,7 @@ const AccountPage: React.FC = () => {
                 <input type="password" value={deletePwd} onChange={e => setDeletePwd(e.target.value)} placeholder="Pour confirmer"
                   aria-label="Mot de passe pour supprimer le compte" autoComplete="current-password" style={field(!!deletePwd)} />
                 <button onClick={removeAccount} disabled={!deletePwd || busy === 'delete'} style={{
-                  width: '100%', height: 48, borderRadius: 999, marginTop: 12,
+                  display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: '0 18px', width: '100%', height: 48, borderRadius: 999, marginTop: 12,
                   background: deletePwd ? 'var(--rk-rasp)' : 'var(--rk-surface2)', color: deletePwd ? '#fff' : 'var(--rk-text3)',
                   fontSize: 14, fontWeight: 700,
                 }}>
