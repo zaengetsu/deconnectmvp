@@ -235,6 +235,7 @@ Pendant les phases 1 à 3, **les triggers SQL et le worker ne doivent pas tourne
 - Webhooks idempotents (`stripe_webhook_events`) → `subscriptions`, `invoices`, `subscription_events` (historique affiché dans l'admin) et événements `billing.subscription_changed` / `billing.payment_failed` (notification + email au parent ou au responsable partenaire).
 - **Codes** : remise (`percent`, `amount`, appliquée au paiement), mois offerts (`free_months`) et licences payées par un partenaire (`sponsored`, ex. CSE ou mairie), avec compteur verrouillé en transaction.
 - `EntitlementsService` applique les limites partout (enfants, activités personnalisées, co-parents, lieux, offres actives, ciblage). **Une baisse de plan ne supprime rien** : les profils au-delà passent en lecture seule.
+- **Second parent** : le plan gratuit permet 1 co-parent. Un membre actif de la famille (`family_members`) lit les enfants, propose et valide des activités et traite les demandes de récompense (`AccessService.assertCanFollowChild`). Modifier ou archiver un enfant, changer son PIN, relier son appareil et gérer l'abonnement restent au parent propriétaire (`assertParentOwnsChild`, erreur `FAMILY_OWNER_ONLY`). Les événements gardent le `parentId` du propriétaire. Un code saisi avant la connexion est repris par l'app juste après.
 - Indicateurs : MRR familles / partenaires, conversion gratuit → payant, churn mensuel, paiements échoués.
 
 ## 11. Partenaires v2

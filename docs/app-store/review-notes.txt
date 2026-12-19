@@ -6,13 +6,14 @@ Target audience: parents of children aged about 6 to 14. The parent is always th
 Demo parent account: credentials are in the Sign-In Information fields. It contains one child, "Léo" (child PIN: 1234), activities, one activity waiting for validation and rewards.
 - Parent space: home dashboard, children tab, "Validations" tab (tap "Valider" or "Refuser"), rewards tab, and the "+" button to assign activities from the catalogue.
 - Child space on the same device: "Réglages" (avatar, top right) > "Basculer vers l'espace enfant" > "Léo" > PIN 1234. The child sees assigned challenges, points, levels and rewards, and sends a proof with the "C'est fait !" button. For a new child without a PIN, the parent chooses the PIN at this step. To go back, log out and log in again with the parent account.
+- Second parent: "Réglages" > "Ma famille" > "Inviter quelqu'un" creates an invitation code. The invited parent signs in with their own account and enters it in "Ma famille" > "J'ai reçu un code d'invitation". They can then follow the child and validate activities; only the parent who created the family can edit or delete the child's profile.
 - Reporting: in "Validations", "Signaler cette activité" sends a report to the Rekonect team.
 - Account deletion: "Réglages" > "Mon compte" > "Supprimer mon compte", confirmed with the password. It permanently deletes the account and the family's data.
 - Privacy policy and support: "Réglages" > "Confidentialité" and "Aide et support" (also linked on the sign-up screen).
-Business model: the app is currently free. Nothing is sold to families, in the app or elsewhere, and online payment is not enabled. "Mon abonnement" is read-only: it shows the free plan and its limits (1 child, 5 custom activities, no co-parent). Plans with higher limits are prepared but not on sale, and no user has one.
+Business model: the app is currently free. Nothing is sold to families, in the app or elsewhere, and online payment is not enabled. "Mon abonnement" is read-only: it shows the free plan and its limits (1 child, 5 custom activities, 1 co-parent). Plans with higher limits are prepared but not on sale, and no user has one.
 The app does not include Parental Controls or Age Assurance: it does not block or limit the use of the device.
 
-User-generated content: the child's notes and photos are private to the family and only shown to the child's own parents. Nothing is public, there is no chat and users cannot contact strangers, so there is no one to block. Partner offers shown to parents are moderated by our team before publication and are never shown to children.
+User-generated content: the child's notes and photos are private to the family and only shown to the child's parent and the person this parent has invited. Nothing is public, there is no chat and users cannot contact strangers, so there is no one to block. Partner offers shown to parents are moderated by our team before publication and are never shown to children.
 
 3. EXTERNAL SERVICES
 - Scaleway (France): hosting of our API and back office.

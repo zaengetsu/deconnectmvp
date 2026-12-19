@@ -18,7 +18,7 @@ Nowhere. There is no purchase in the app, and families cannot buy anything for t
 None. No subscription or content has ever been sold, so there is no previously purchased content to access.
 
 4. What paid content, subscriptions, or features are unlocked within the app that do not use In-App Purchase?
-None. The "Mon abonnement" screen (Réglages > Mon abonnement) is read-only. It shows the current free plan ("Gratuit") and its limits: 1 child profile, 5 custom activities and no co-parent. Our system also has family plans with higher limits, prepared for a possible future launch, but they are not on sale and no user has one. If we decide to sell them for use in the iOS app, we will offer them through In-App Purchase and submit them for review first.
+None. The "Mon abonnement" screen (Réglages > Mon abonnement) is read-only. It shows the current free plan ("Gratuit") and its limits: 1 child profile, 5 custom activities and 1 co-parent. Our system also has family plans with higher limits, prepared for a possible future launch, but they are not on sale and no user has one. If we decide to sell them for use in the iOS app, we will offer them through In-App Purchase and submit them for review first.
 
 For completeness:
 - The points earned by children have no monetary value. They cannot be bought, and they are exchanged for rewards chosen by the parents within the family (for example a game night or a favourite dessert).
