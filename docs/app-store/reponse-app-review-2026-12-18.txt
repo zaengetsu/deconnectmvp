@@ -1,0 +1,29 @@
+Hello,
+
+Thank you for your review. Please find our answers below.
+
+GUIDELINE 2.3.6 - AGE RATING
+Rekonect does not include Parental Controls or Age Assurance mechanisms: it does not block, filter or limit the use of the device. We selected this option by mistake. We have updated the Age Rating and "Parental Controls" is now set to "None".
+
+GUIDELINE 2.1(b) - BUSINESS MODEL
+Rekonect is currently free. Nothing is sold in the app, on our website or anywhere else to families, and online payment is not enabled in our system. All existing family accounts are on the free plan.
+
+1. Who are the users that will use the paid content in the app?
+None. There is no paid content in the app. All users (parents and their children) use the free plan.
+
+2. Where can users purchase the content that can be accessed in the app?
+Nowhere. There is no purchase in the app, and families cannot buy anything for the app outside of it. The app contains no price, no purchase button and no link to an external payment page.
+
+3. What specific types of previously purchased content can a user access in the app?
+None. No subscription or content has ever been sold, so there is no previously purchased content to access.
+
+4. What paid content, subscriptions, or features are unlocked within the app that do not use In-App Purchase?
+None. The "Mon abonnement" screen (Réglages > Mon abonnement) is read-only. It shows the current free plan ("Gratuit") and its limits: 1 child profile, 5 custom activities and no co-parent. Our system also has family plans with higher limits, prepared for a possible future launch, but they are not on sale and no user has one. If we decide to sell them for use in the iOS app, we will offer them through In-App Purchase and submit them for review first.
+
+For completeness:
+- The points earned by children have no monetary value. They cannot be bought, and they are exchanged for rewards chosen by the parents within the family (for example a game night or a favourite dessert).
+- The "Bons & avantages" screen is intended for free vouchers from partner shops, to be used for physical goods and services outside the app. Parents never pay for them. There is currently no partner and no voucher available.
+- Our website shows prices for professional partners (shops, local authorities) who would like to publish offers. This is a separate business service, managed on a web portal. It is not available in the iOS app and unlocks nothing in it. No partner has subscribed so far.
+
+Best regards,
+The Rekonect team

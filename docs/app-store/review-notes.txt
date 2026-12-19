@@ -9,7 +9,8 @@ Demo parent account: credentials are in the Sign-In Information fields. It conta
 - Reporting: in "Validations", "Signaler cette activité" sends a report to the Rekonect team.
 - Account deletion: "Réglages" > "Mon compte" > "Supprimer mon compte", confirmed with the password. It permanently deletes the account and the family's data.
 - Privacy policy and support: "Réglages" > "Confidentialité" and "Aide et support" (also linked on the sign-up screen).
-No purchase is possible in the iOS app: "Mon abonnement" only displays the current plan and its limits. There is no paid content in the app.
+Business model: the app is currently free. Nothing is sold to families, in the app or elsewhere, and online payment is not enabled. "Mon abonnement" is read-only: it shows the free plan and its limits (1 child, 5 custom activities, no co-parent). Plans with higher limits are prepared but not on sale, and no user has one.
+The app does not include Parental Controls or Age Assurance: it does not block or limit the use of the device.
 
 User-generated content: the child's notes and photos are private to the family and only shown to the child's own parents. Nothing is public, there is no chat and users cannot contact strangers, so there is no one to block. Partner offers shown to parents are moderated by our team before publication and are never shown to children.
 
@@ -17,7 +18,7 @@ User-generated content: the child's notes and photos are private to the family a
 - Scaleway (France): hosting of our API and back office.
 - Supabase (EU): managed PostgreSQL database.
 - Brevo: transactional emails (password reset, confirmations).
-- Stripe: payments for business partners on our website only; not used in the iOS app.
+No payment service is active.
 Authentication is our own (email and password, child PIN); no third-party sign-in. No AI service, no advertising SDK, no third-party analytics or tracking.
 
 4. REGIONAL DIFFERENCES
