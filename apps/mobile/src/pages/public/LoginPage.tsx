@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { IonContent, IonPage } from '@ionic/react';
 import { useHistory } from 'react-router-dom';
 import { useAuthStore } from '../../stores/auth.store';
+import { afterSignIn } from '../../lib/pending-invitation';
 import { Halo, LogoMark, Pattern, Rings, tint } from '@rekonect/brand';
 
 /** Connexion — porté de la maquette Rekonect (écran login). */
@@ -17,7 +18,7 @@ const LoginPage: React.FC = () => {
     clearError();
     try {
       await signIn(email.trim(), password);
-      history.replace('/parent/dashboard');
+      history.replace(afterSignIn());
     } catch { /* le message d'erreur vient du store */ }
   };
 

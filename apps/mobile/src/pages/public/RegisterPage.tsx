@@ -4,6 +4,7 @@ import { IonContent, IonPage } from '@ionic/react';
 import { useHistory } from 'react-router-dom';
 import { openLink, PRIVACY_URL, SUPPORT_URL } from '../../lib/links';
 import { useAuthStore } from '../../stores/auth.store';
+import { afterSignIn } from '../../lib/pending-invitation';
 
 /** Créer un compte — porté de la maquette Rekonect (écran register). */
 
@@ -35,7 +36,7 @@ const RegisterPage: React.FC = () => {
     clearError();
     try {
       await signUp(email.trim(), password, fullName.trim());
-      history.replace('/parent/create-child');
+      history.replace(afterSignIn('/parent/create-child'));
     } catch { /* le message d'erreur vient du store */ }
   };
 

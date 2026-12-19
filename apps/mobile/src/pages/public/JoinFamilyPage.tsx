@@ -3,14 +3,21 @@ import React, { useRef, useState } from 'react';
 import { IonContent, IonPage } from '@ionic/react';
 import { useHistory, useLocation } from 'react-router-dom';
 import { api, ApiError } from '../../lib/api';
+import { pendingInvitation } from '../../lib/pending-invitation';
+import { useAuthStore } from '../../stores/auth.store';
 
 /** Rejoindre une famille — porté de la maquette Rekonect (écran join). */
 
 const LENGTH = 6;
 
-const JoinFamilyPage: React.FC = () => {
+const JoinFamilyForm: React.FC = () => {
   const history = useHistory();
-  const back = useRkBack('/login');
+  const connected = useAuthStore(s => !!s.user && !s.user.is_anonymous);
+  const goBack = useRkBack('/login');
+  const back = () => {
+    if (connected) pendingInvitation.clear(); // code abandonné
+    goBack();
+  };
   const backSwipe = useBackSwipe(back);
   const location = useLocation();
   // Lien reçu par email : rekonect://join-family?token=… pré-remplit le code.
@@ -21,7 +28,14 @@ const JoinFamilyPage: React.FC = () => {
 
   const submit = async () => {
     if (code.length < LENGTH) return;
+    if (!connected) {
+      // Il faut un compte parent : le code est gardé et repris juste après la connexion.
+      pendingInvitation.save(code);
+      history.push('/login');
+      return;
+    }
     setLoading(true);
+    pendingInvitation.clear();
     setError(null);
     try {
       await api('POST', '/v1/family/invitations/accept', { token: code });
@@ -42,7 +56,7 @@ const JoinFamilyPage: React.FC = () => {
         <div style={{ padding: 'calc(env(safe-area-inset-top) + 16px) 26px 26px' }}>
           <button onClick={back} style={{
             fontSize: 13, fontWeight: 600, color: 'var(--rk-text3)', marginBottom: 18,
-          }}>← Connexion</button>
+          }}>← {connected ? 'Retour' : 'Connexion'}</button>
           <h1 style={{ fontSize: 27, fontWeight: 800, letterSpacing: '-.03em', margin: 0, color: 'var(--rk-text)' }}>
             Rejoindre une famille
           </h1>
@@ -93,25 +107,30 @@ const JoinFamilyPage: React.FC = () => {
 
           <button onClick={submit} disabled={code.length < LENGTH || loading} style={{ padding: '0 14px',
             width: '100%', height: 54, borderRadius: 999,
-            background: code.length === LENGTH ? 'var(--rk-indigo)' : 'var(--rk-surface2)',
-            color: code.length === LENGTH ? 'var(--rk-indigofg)' : 'var(--rk-text3)',
+            background: code.length >= LENGTH ? 'var(--rk-indigo)' : 'var(--rk-surface2)',
+            color: code.length >= LENGTH ? 'var(--rk-indigofg)' : 'var(--rk-text3)',
             fontSize: 15, fontWeight: 700,
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             opacity: loading ? .6 : 1,
           }}>
-            {loading ? 'Vérification…' : 'Rejoindre'}
+            {loading ? 'Vérification…' : connected ? 'Rejoindre' : 'Continuer'}
           </button>
 
           <div style={{
             textAlign: 'center', fontSize: 13, color: 'var(--rk-text3)',
             marginTop: 20, lineHeight: 1.55,
           }}>
-            Vous pourrez valider les activités mais pas modifier l'abonnement.
+            {connected
+              ? 'Vous pourrez suivre les enfants, proposer des activités et les valider.'
+              : 'Connectez-vous ensuite, ou créez votre compte parent : votre code sera gardé.'}
           </div>
         </div>
       </div>
     </IonContent></IonPage>
   );
 };
+
+/** Un nouveau lien d'invitation repart d'un formulaire neuf. */
+const JoinFamilyPage: React.FC = () => <JoinFamilyForm key={useLocation().search} />;
 
 export default JoinFamilyPage;

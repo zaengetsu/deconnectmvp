@@ -1,5 +1,6 @@
 import { useRkBack, useBackSwipe } from '../../hooks/useRkBack';
 import React, { useEffect, useState } from 'react';
+import { useHistory } from 'react-router-dom';
 import { IonContent, IonPage } from '@ionic/react';
 import { api } from '../../lib/api';
 import { compact, snake } from '../../lib/case';
@@ -29,6 +30,7 @@ interface FamilyMember {
 const ROLE_LABEL: Record<string, string> = Object.fromEntries(MEMBER_ROLES.map(r => [r.value, r.label]));
 
 const FamilyPageInner: React.FC = () => {
+  const history = useHistory();
   const { user, profile } = useAuthStore();
   const back = useRkBack('/parent/settings');
   const backSwipe = useBackSwipe(back);
@@ -40,6 +42,7 @@ const FamilyPageInner: React.FC = () => {
   const [token, setToken] = useState<string | null>(null);
   const [creating, setCreating] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [inviteError, setInviteError] = useState<string | null>(null);
 
   const fetchMembers = async (): Promise<FamilyMember[]> => {
     const res = await api<{ members: unknown[] }>('GET', '/v1/family/members');
@@ -64,6 +67,7 @@ const FamilyPageInner: React.FC = () => {
   const createInvite = async () => {
     if (!user) return;
     setCreating(true);
+    setInviteError(null);
     try {
       // Code court à 6 caractères, saisi par l'invité dans « Rejoindre une famille ».
       const inv = await api<{ token: string; code: string | null }>('POST', '/v1/family/invitations', compact({ memberRole: role, email: email.trim() || undefined }));
@@ -71,6 +75,7 @@ const FamilyPageInner: React.FC = () => {
       load();
     } catch (e) {
       console.error('[pFamily] invite:', e);
+      setInviteError(e instanceof Error ? e.message : 'Invitation impossible pour le moment.');
     } finally {
       setCreating(false);
     }
@@ -210,6 +215,17 @@ const FamilyPageInner: React.FC = () => {
               <span style={{ fontSize: 19, lineHeight: 1 }}>+</span> Inviter quelqu'un
             </button>
           )}
+
+          {inviteError && (
+            <div role="alert" style={{
+              background: 'var(--rk-raspsoft)', borderRadius: 14, padding: '12px 14px',
+              fontSize: 13, color: 'var(--rk-rasp)', lineHeight: 1.5,
+            }}>{inviteError}</div>
+          )}
+
+          <button onClick={() => history.push('/join-family')} style={{
+            fontSize: 14, fontWeight: 700, color: 'var(--rk-indigo)', padding: '6px 14px', textAlign: 'center',
+          }}>J'ai reçu un code d'invitation</button>
         </div>
 
         <RkSheet

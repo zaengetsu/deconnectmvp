@@ -145,10 +145,10 @@
 /* Feuille modale (bottom sheet) */
 .rk-scrim-bg {
   position: fixed; inset: 0; background: rgba(22, 24, 43, .45);
-  z-index: 60;
+  z-index: 1060; /* au-dessus des pages Ionic (z-index 100 et plus), y compris hors des onglets */
 }
 .rk-sheet-panel {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 61;
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 1061;
   background: var(--rk-surface);
   border-radius: 26px 26px 0 0;
   padding: 22px 22px calc(26px + env(safe-area-inset-bottom));

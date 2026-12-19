@@ -24,6 +24,7 @@ import ChildSelectorPage from './pages/public/ChildSelectorPage';
 import ChildLinkPage from './pages/child/ChildLinkPage';
 import FamilyPage from './pages/parent/FamilyPage';
 import JoinFamilyPage from './pages/public/JoinFamilyPage';
+import { afterSignIn } from './lib/pending-invitation';
 
 import './index.css';
 
@@ -159,10 +160,10 @@ const App: React.FC = () => {
             {isParentSession ? <Redirect to="/parent" /> : isChildSession && selectedChild ? <Redirect to="/child" /> : <OnboardingPage />}
           </Route>
           <Route exact path="/login">
-            {isParentSession ? <Redirect to="/parent" /> : isChildSession && selectedChild ? <Redirect to="/child" /> : <LoginPage />}
+            {isParentSession ? <Redirect to={afterSignIn()} /> : isChildSession && selectedChild ? <Redirect to="/child" /> : <LoginPage />}
           </Route>
           <Route exact path="/register">
-            {isParentSession ? <Redirect to="/parent" /> : <RegisterPage />}
+            {isParentSession ? <Redirect to={afterSignIn()} /> : <RegisterPage />}
           </Route>
           <Route exact path="/forgot-password" component={ForgotPasswordPage} />
           <Route exact path="/confirm" component={ConfirmPage} />
