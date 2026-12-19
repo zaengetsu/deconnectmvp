@@ -11,6 +11,8 @@ import { EntitlementsService } from '../billing/entitlements.service';
 import { TokenService } from '../identity/token.service';
 
 export const LINK_CODE_TTL_MINUTES = 15;
+/** Durée annoncée dans l'app (« Valable 48 heures »). */
+export const INVITATION_TTL_HOURS = 48;
 
 @Injectable()
 export class FamiliesService {
@@ -47,7 +49,7 @@ export class FamiliesService {
 
   async listChildren(p: UserPrincipal) {
     const rows = await this.prisma.child.findMany({
-      where: { parentId: p.userId, isActive: true },
+      where: { parentId: { in: await this.access.familyIds(p.userId) }, isActive: true },
       orderBy: { createdAt: 'asc' },
       select: childSelect,
     });
@@ -161,11 +163,12 @@ export class FamiliesService {
 
   async createInvitation(p: UserPrincipal, input: CreateFamilyInvitationInput) {
     await this.entitlements.assertCanAddCoParent(p.userId);
+    const expiresAt = new Date(this.clock.now().getTime() + INVITATION_TTL_HOURS * 3_600_000);
     const inv = await this.prisma.tx(async (tx) => {
       let code = shortCode();
       for (let attempt = 0; attempt < 5 && (await tx.familyInvitation.findFirst({ where: { shortCode: code, status: 'pending' } })); attempt++) code = shortCode();
       const row = await tx.familyInvitation.create({
-        data: { ownerId: p.userId, memberRole: input.memberRole, inviteEmail: input.email ?? null, shortCode: code },
+        data: { ownerId: p.userId, memberRole: input.memberRole, inviteEmail: input.email ?? null, shortCode: code, expiresAt },
       });
       await this.events.publish(tx, 'family.invitation_created', {
         aggregateType: 'family_invitation',

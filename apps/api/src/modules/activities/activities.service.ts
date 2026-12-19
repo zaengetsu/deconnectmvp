@@ -161,9 +161,9 @@ export class ActivitiesService {
     });
   }
 
-  pendingValidations(p: UserPrincipal) {
+  async pendingValidations(p: UserPrincipal) {
     return this.prisma.childActivity.findMany({
-      where: { status: 'submitted', child: { parentId: p.userId } },
+      where: { status: 'submitted', child: { parentId: { in: await this.access.familyIds(p.userId) } } },
       include: { activity: true, child: { select: { id: true, displayName: true, avatarUrl: true, age: true } } },
       orderBy: { submittedAt: 'asc' },
     });
@@ -171,8 +171,8 @@ export class ActivitiesService {
 
   /** Le parent propose une activité : l'enfant la voit « à faire ». */
   async assign(p: UserPrincipal, childId: string, input: AssignActivityInput) {
-    const child = await this.access.assertParentOwnsChild(p.userId, childId);
-    await this.entitlements.assertChildWritable(p.userId, childId);
+    const child = await this.access.assertCanFollowChild(p.userId, childId);
+    await this.entitlements.assertChildWritable(child.parentId, childId);
     const activity = await this.get(p, input.activityId);
     if (!activity.isActive) throw badRequest('ACTIVITY_INACTIVE', 'Cette activité n’est plus disponible');
     return this.prisma.tx(async (tx) => {
@@ -298,7 +298,7 @@ export class ActivitiesService {
         reason: ca.activity.title,
         createdBy: p.userId,
       });
-      await this.gamification.touchStreak(tx, ca.childId, await familyTimeZone(tx, p.userId));
+      await this.gamification.touchStreak(tx, ca.childId, await familyTimeZone(tx, ca.child.parentId));
 
       await this.events.publish(tx, 'activity.validated', {
         aggregateType: 'child_activity',
@@ -306,7 +306,7 @@ export class ActivitiesService {
         payload: {
           childActivityId: ca.id,
           childId: ca.childId,
-          parentId: p.userId,
+          parentId: ca.child.parentId,
           activityId: ca.activityId,
           categoryId: ca.activity.categoryId,
           points,
@@ -363,7 +363,7 @@ export class ActivitiesService {
 
   private async loadForParent(tx: Tx, p: UserPrincipal, id: string) {
     const ca = await tx.childActivity.findUnique({ where: { id }, include: { activity: true, child: true } });
-    if (!ca || ca.child.parentId !== p.userId) throw notFound('CHILD_ACTIVITY_NOT_FOUND', 'Activité introuvable');
+    if (!ca || !(await this.access.familyIds(p.userId, tx)).includes(ca.child.parentId)) throw notFound('CHILD_ACTIVITY_NOT_FOUND', 'Activité introuvable');
     if (!ca.child.isActive) throw forbidden('CHILD_ARCHIVED', 'Ce profil enfant est archivé');
     return ca;
   }

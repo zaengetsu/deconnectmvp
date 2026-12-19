@@ -98,10 +98,7 @@ describe('Familles : profil, enfants, co-parents', () => {
   it('co-parent : invitation, acceptation, liste et révocation', async () => {
     const owner = await registerParent(h, 'Camille');
     const other = await registerParent(h, 'Alex');
-    // Plan gratuit : pas de co-parent.
-    const blocked = await h.http.post('/v1/family/invitations').set(auth(owner.token)).send({ memberRole: 'co_parent' }).expect(403);
-    expect(blocked.body.code).toBe('PLAN_LIMIT_COPARENTS');
-    await setFamilyPlan(h, owner.userId, 'family');
+    // Plan gratuit : un second parent, sans abonnement.
     const inv = await h.http.post('/v1/family/invitations').set(auth(owner.token)).send({ memberRole: 'co_parent', email: other.email }).expect(201);
 
     await h.http.post('/v1/family/invitations/accept').set(auth(owner.token)).send({ token: inv.body.token }).expect(400);
@@ -114,8 +111,9 @@ describe('Familles : profil, enfants, co-parents', () => {
     const memberships = await h.http.get('/v1/family/members').set(auth(other.token)).expect(200);
     expect(memberships.body.memberships[0].owner.fullName).toBe('Camille');
 
-    // Plan Famille : 1 co-parent. Le plafond est atteint, mais un membre existant peut être mis à jour.
-    await h.http.post('/v1/family/invitations').set(auth(owner.token)).send({ memberRole: 'grandparent' }).expect(403);
+    // Le plafond est atteint, mais un membre existant peut être mis à jour.
+    const blocked = await h.http.post('/v1/family/invitations').set(auth(owner.token)).send({ memberRole: 'grandparent' }).expect(403);
+    expect(blocked.body.code).toBe('PLAN_LIMIT_COPARENTS');
     await setFamilyPlan(h, owner.userId, 'family_plus');
     const inv2 = await h.http.post('/v1/family/invitations').set(auth(owner.token)).send({ memberRole: 'grandparent' }).expect(201);
     await h.http.post('/v1/family/invitations/accept').set(auth(other.token)).send({ token: inv2.body.token }).expect(200);
@@ -123,5 +121,57 @@ describe('Familles : profil, enfants, co-parents', () => {
 
     await h.http.delete(`/v1/family/members/${members.body.members[0].id}`).set(auth(owner.token)).expect(200);
     await h.http.delete(`/v1/family/members/${members.body.members[0].id}`).set(auth(other.token)).expect(404);
+  });
+
+  it('second parent : suit l’enfant, propose, valide et remet les récompenses, sans gérer le profil', async () => {
+    const f = await familyWithChild(h);
+    const second = await registerParent(h, 'Alex');
+    const outsider = await registerParent(h, 'Sam');
+    const as = auth(second.token);
+    const activity = await h.http.post('/v1/activities').set(auth(f.parent.token)).send({ title: 'Ranger sa chambre', points: 50 }).expect(201);
+    const assigned = await h.http.post(`/v1/children/${f.childId}/activities`).set(auth(f.parent.token)).send({ activityId: activity.body.id }).expect(201);
+    await h.http.post(`/v1/child-activities/${assigned.body.id}/submit`).set(auth(f.child.token)).send({ note: 'Fini' });
+
+    // Avant d'accepter l'invitation : rien n'est visible.
+    expect((await h.http.get('/v1/children').set(as).expect(200)).body).toEqual([]);
+    expect((await h.http.get('/v1/validations').set(as).expect(200)).body).toEqual([]);
+    await h.http.post(`/v1/child-activities/${assigned.body.id}/validate`).set(as).send({}).expect(404);
+
+    const inv = await h.http.post('/v1/family/invitations').set(auth(f.parent.token)).send({ memberRole: 'co_parent' }).expect(201);
+    await h.http.post('/v1/family/invitations/accept').set(as).send({ token: inv.body.code }).expect(200);
+
+    expect((await h.http.get('/v1/children').set(as).expect(200)).body).toEqual([expect.objectContaining({ id: f.childId })]);
+    await h.http.get(`/v1/children/${f.childId}`).set(as).expect(200);
+    await h.http.get(`/v1/children/${f.childId}/stats`).set(as).expect(200);
+    expect((await h.http.get('/v1/validations').set(as).expect(200)).body).toHaveLength(1);
+    const ok = await h.http.post(`/v1/child-activities/${assigned.body.id}/validate`).set(as).send({}).expect(200);
+    expect(ok.body.pointsAwarded).toBe(50);
+    // L'événement reste rattaché à la famille de l'enfant (objectif familial, offres, emails).
+    const event = await h.prisma.outboxEvent.findFirstOrThrow({ where: { type: 'activity.validated' } });
+    expect(event.payload).toMatchObject({ parentId: f.parent.userId, childId: f.childId });
+    const catalog = await h.http.post('/v1/activities').set(as).send({ title: 'Cuisiner à deux', points: 10 }).expect(201);
+    await h.http.post(`/v1/children/${f.childId}/activities`).set(as).send({ activityId: catalog.body.id }).expect(201);
+
+    const reward = await h.http.post('/v1/rewards').set(auth(f.parent.token)).send({ title: 'Soirée jeux', requiredPoints: 20 }).expect(201);
+    const req = await h.http.post(`/v1/rewards/${reward.body.id}/request`).set(auth(f.child.token)).expect(201);
+    expect((await h.http.get(`/v1/rewards?childId=${f.childId}`).set(as).expect(200)).body).toHaveLength(1);
+    expect((await h.http.get('/v1/reward-requests?status=pending').set(as).expect(200)).body).toHaveLength(1);
+    await h.http.post(`/v1/reward-requests/${req.body.id}/approve`).set(as).send({}).expect(200);
+
+    // Gestion du profil : réservée au parent qui a créé la famille.
+    const denied = await h.http.put(`/v1/children/${f.childId}/pin`).set(as).send({ pin: '1111' }).expect(403);
+    expect(denied.body.code).toBe('FAMILY_OWNER_ONLY');
+    await h.http.patch(`/v1/children/${f.childId}`).set(as).send({ age: 12 }).expect(403);
+    await h.http.delete(`/v1/children/${f.childId}`).set(as).expect(403);
+    await h.http.post(`/v1/children/${f.childId}/link-code`).set(as).expect(403);
+    await h.http.delete(`/v1/children/${f.childId}/sessions`).set(as).expect(403);
+    await h.http.get(`/v1/children/${f.childId}`).set(auth(outsider.token)).expect(404);
+
+    // Révocation : l'accès cesse aussitôt.
+    const members = await h.http.get('/v1/family/members').set(auth(f.parent.token)).expect(200);
+    await h.http.delete(`/v1/family/members/${members.body.members[0].id}`).set(auth(f.parent.token)).expect(200);
+    expect((await h.http.get('/v1/children').set(as).expect(200)).body).toEqual([]);
+    await h.http.get(`/v1/children/${f.childId}`).set(as).expect(404);
+    await h.http.post(`/v1/child-activities/${assigned.body.id}/reject`).set(as).send({}).expect(404);
   });
 });

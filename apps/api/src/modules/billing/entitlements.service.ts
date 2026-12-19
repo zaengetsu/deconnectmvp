@@ -11,7 +11,7 @@ const FAMILY_RANK: Record<string, number> = { free: 0, family: 1, family_plus: 2
 export const DEFAULT_FAMILY_LIMITS: FamilyLimits = {
   maxChildren: 1,
   maxCustomActivities: 5,
-  maxCoParents: 0,
+  maxCoParents: 1,
   weeklyStats: false,
   partnerOffersLocal: true,
   partnerOffersPremium: false,

@@ -26,18 +26,34 @@ export class AccessService {
     return p;
   }
 
-  /** L'enfant appartient au parent connecté, ou c'est la session de cet enfant. */
+  /** Familles suivies par un compte : la sienne, puis celles qu'il a rejointes sur invitation (membre actif). */
+  async familyIds(userId: string, db: Tx | PrismaService = this.prisma): Promise<string[]> {
+    const joined = await db.familyMember.findMany({ where: { memberId: userId, status: 'active' }, select: { ownerId: true } });
+    return [userId, ...joined.map((m) => m.ownerId)];
+  }
+
+  /**
+   * Suivre un enfant (lire, proposer, valider, remettre une récompense) : le parent propriétaire ou un
+   * membre actif de sa famille. Modifier le profil reste réservé au propriétaire (assertParentOwnsChild).
+   */
+  async assertCanFollowChild(userId: string, childId: string, db: Tx | PrismaService = this.prisma) {
+    const child = await db.child.findFirst({ where: { id: childId, parentId: { in: await this.familyIds(userId, db) } } });
+    if (!child) throw notFound('CHILD_NOT_FOUND', 'Enfant introuvable');
+    return child;
+  }
+
+  /** L'enfant est suivi par le parent connecté, ou c'est la session de cet enfant. */
   async assertCanReadChild(p: Principal, childId: string, db: Tx | PrismaService = this.prisma) {
     if (p.kind === 'child') {
       if (p.childId !== childId) throw notFound('CHILD_NOT_FOUND', 'Enfant introuvable');
       return this.loadChild(childId, db);
     }
-    return this.assertParentOwnsChild(p.userId, childId, db);
+    return this.assertCanFollowChild(p.userId, childId, db);
   }
 
   async assertParentOwnsChild(parentId: string, childId: string, db: Tx | PrismaService = this.prisma) {
-    const child = await db.child.findFirst({ where: { id: childId, parentId } });
-    if (!child) throw notFound('CHILD_NOT_FOUND', 'Enfant introuvable');
+    const child = await this.assertCanFollowChild(parentId, childId, db);
+    if (child.parentId !== parentId) throw forbidden('FAMILY_OWNER_ONLY', 'Seul le parent qui a créé la famille peut faire cette modification.');
     return child;
   }
 

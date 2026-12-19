@@ -46,9 +46,9 @@ export class RewardsService {
         .filter((r) => !r.partnerOffer || (visible.has(r.partnerOffer.id) && ageFits(child.age, r.partnerOffer.minAge, r.partnerOffer.maxAge)))
         .map((r) => ({ ...r, affordable: child.totalPoints >= r.requiredPoints, missingPoints: Math.max(0, r.requiredPoints - child.totalPoints) }));
     }
-    if (childId) await this.access.assertParentOwnsChild(p.userId, childId);
+    const ownerId = childId ? (await this.access.assertCanFollowChild(p.userId, childId)).parentId : p.userId;
     return this.prisma.reward.findMany({
-      where: { parentId: p.userId, isActive: true, ...(childId ? { OR: [{ childId }, { childId: null }] } : {}) },
+      where: { parentId: ownerId, isActive: true, ...(childId ? { OR: [{ childId }, { childId: null }] } : {}) },
       include: partnerInclude,
       orderBy: { requiredPoints: 'asc' },
     });
@@ -154,10 +154,10 @@ export class RewardsService {
         orderBy: { requestedAt: 'desc' },
       });
     }
-    if (filter.childId) await this.access.assertParentOwnsChild(p.userId, filter.childId);
+    if (filter.childId) await this.access.assertCanFollowChild(p.userId, filter.childId);
     return this.prisma.rewardRequest.findMany({
       where: {
-        child: { parentId: p.userId },
+        child: { parentId: { in: await this.access.familyIds(p.userId) } },
         ...(filter.childId ? { childId: filter.childId } : {}),
         ...(filter.status ? { status: filter.status } : {}),
       },
@@ -187,14 +187,14 @@ export class RewardsService {
         ({ code } = await this.partners.onApproved(tx, {
           offerId: req.reward.partnerOfferId,
           requestId: req.id,
-          parentId: p.userId,
+          parentId: req.child.parentId,
           childId: req.childId,
         }));
       }
       await this.events.publish(tx, 'reward.approved', {
         aggregateType: 'reward_request',
         aggregateId: req.id,
-        payload: { requestId: req.id, rewardId: req.rewardId, childId: req.childId, parentId: p.userId, pointsDeducted: req.reward.requiredPoints },
+        payload: { requestId: req.id, rewardId: req.rewardId, childId: req.childId, parentId: req.child.parentId, pointsDeducted: req.reward.requiredPoints },
         actor: actorOf(p),
       });
       return { success: true, pointsDeducted: req.reward.requiredPoints, code };
@@ -238,7 +238,7 @@ export class RewardsService {
   private async loadForParent(tx: Tx, p: UserPrincipal, id: string, lock = false) {
     if (lock) await tx.$queryRaw`SELECT id FROM reward_requests WHERE id = ${id}::uuid FOR UPDATE`;
     const req = await tx.rewardRequest.findUnique({ where: { id }, include: { reward: true, child: true } });
-    if (!req || req.child.parentId !== p.userId) throw notFound('REWARD_REQUEST_NOT_FOUND', 'Demande introuvable');
+    if (!req || !(await this.access.familyIds(p.userId, tx)).includes(req.child.parentId)) throw notFound('REWARD_REQUEST_NOT_FOUND', 'Demande introuvable');
     return req;
   }
 }
